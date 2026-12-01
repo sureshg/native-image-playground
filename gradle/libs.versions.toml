@@ -1,7 +1,7 @@
 [versions]
 java                           = "25"
 kotlin                         = "2.4.21"
-kotlin-ksp                     = "2.3.13"
+kotlin-ksp                     = "2.3.14"
 kotlin-jvmtarget               = "25"
 kotlin-dsl-jvmtarget           = "21"
 kotlin-api-version             = "2.4"
