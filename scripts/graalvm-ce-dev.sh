@@ -49,6 +49,7 @@ openjdk_file="graalvm-community-dev-$os-$arch.${extn}"
 download_url="${graalvm_base_url}/download/${graalvm_tag}/${openjdk_file}"
 
 # Download the GraalVM
+mkdir -p "$HOME/install/graalvm"
 pushd "$HOME/install/graalvm" >/dev/null
 echo "Openjdk-$jdk_version file: $openjdk_file"
 echo "Downloading $download_url ..."
@@ -65,8 +66,8 @@ fi
 # Install GraalVM using sdkman
 sdkman_id="graalvm-ce-dev"
 echo "Installing $jdk_dir ..."
-source "$HOME/.sdkman/bin/sdkman-init.sh"
-sdk rm java "$sdkman_id" || true
+source "${SDKMAN_DIR:-$HOME/.sdkman}/bin/sdkman-init.sh"
+sdk rm java "$sdkman_id" 2>/dev/null || true
 sdk i java "$sdkman_id" "$jdk_dir/Contents/Home"
 popd >/dev/null
 
